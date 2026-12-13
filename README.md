@@ -2,66 +2,101 @@
 
 ## Project Overview
 
-This project focuses on practical network traffic analysis using **Wireshark**, a network protocol analyzer. The objective is to understand how devices communicate over a network by capturing and examining packets.
+This project focuses on practical network traffic analysis using **Wireshark**, a network protocol analyzer. The objective is to understand how devices communicate over a network by capturing, filtering, and examining network packets.
 
-The project explores DNS queries, TCP connections, TCP flags, TLS handshakes, and encrypted HTTPS communication.
+The project covers DNS resolution, HTTP and HTTPS communication, TCP connection establishment and termination, TCP flags, retransmissions, TLS handshakes, and encrypted application data.
 
 ## Objectives
 
 - Understand network packet capture and protocol analysis.
-- Examine DNS queries and responses.
-- Analyze TCP three-way handshakes and connection termination.
-- Understand common TCP flags (SYN, ACK, FIN, RST, PSH, URG, ECE, CWR).
-- Inspect TLS handshakes and HTTPS communication.
-- Practise Wireshark capture and display filters.
+- Examine DNS queries and responses, including IPv4 and IPv6 records.
+- Analyze TCP connections and three-way handshakes.
+- Identify and understand common TCP flags (SYN, ACK, FIN, RST, PSH, URG).
+- Investigate TCP retransmissions and connection termination.
+- Examine HTTP requests and responses.
+- Inspect TLS handshakes, supported versions, and cipher suites.
+- Understand encrypted HTTPS application traffic.
+- Practise Wireshark display filters for network investigation.
 
 ## Tools and Technologies
 
 - **Wireshark** – Network packet capture and protocol analysis.
-- **TCP/IP** – Understanding network communication.
-- **DNS** – Domain name resolution analysis.
-- **TLS/HTTPS** – Encrypted web communication analysis.
+- **cURL** – Generating HTTP and HTTPS requests.
+- **Command Prompt** – Running network diagnostic commands.
+- **TCP/IP** – Network communication protocols.
+- **DNS** – Domain name resolution.
+- **HTTP/HTTPS** – Web communication.
+- **TLS** – Secure communication and encryption.
 
 ## Practical Activities
 
 | Activity | Description |
 |---|---|
-| Packet Capture | Capturing network traffic using Wireshark |
-| DNS Analysis | Examining DNS queries and responses |
-| TCP Analysis | Investigating TCP connections and three-way handshakes |
-| TCP Flags | Identifying TCP control flags |
-| TLS Analysis | Examining Client Hello, Server Hello, and negotiated TLS versions |
-| Display Filters | Filtering packets by protocol, IP address, and port |
+| Packet Capture | Captured network traffic using Wireshark. |
+| IP Address Analysis | Identified incoming and outgoing traffic using IP filters. |
+| TCP Port Analysis | Examined HTTPS communication over TCP port 443. |
+| TCP Three-Way Handshake | Identified SYN, SYN-ACK, and ACK packets. |
+| TCP Flags Analysis | Examined SYN, ACK, FIN, RST, PSH, and URG flags. |
+| DNS Analysis | Investigated DNS queries, responses, A and AAAA records, TTL, and response codes. |
+| HTTP Analysis | Examined HTTP GET and HEAD requests, response headers, and readable content. |
+| HTTPS and TLS Analysis | Inspected Client Hello, Server Hello, SNI, supported TLS versions, and cipher suites. |
+| TCP Stream Analysis | Examined sequence numbers, acknowledgment numbers, and retransmissions. |
+| Network Traffic Investigation | Investigated DNS, mDNS, TCP connections, and network traffic patterns. |
+| Final Traffic Analysis | Combined DNS, TCP, TLS, and connection termination analysis in a practical capture. |
 
 ## Wireshark Display Filters
 
-Some filters practised during this project:
+The following display filters were practised during the project.
 
 | Display Filter | Purpose |
 |---|---|
-| `dns` | Display DNS packets |
+| `ip` | Display IPv4 packets |
 | `tcp` | Display TCP packets |
 | `udp` | Display UDP packets |
+| `dns` | Display DNS packets |
 | `tls` | Display TLS packets |
-| `tcp.flags.syn == 1` | Identify packets with SYN set |
-| `tcp.flags.ack == 1` | Identify packets with ACK set |
-| `tcp.flags.fin == 1` | Identify packets with FIN set |
-| `tcp.flags.reset == 1` | Identify packets with RST set |
-| `ip.addr == 192.168.1.10` | Filter traffic involving a specific IP |
+| `ip.addr == <IP>` | Filter traffic involving a specific IP address |
+| `ip.src == <IP>` | Filter packets by source IP |
+| `ip.dst == <IP>` | Filter packets by destination IP |
 | `tcp.port == 443` | Display TCP traffic involving port 443 |
+| `tcp.flags.syn == 1 && tcp.flags.ack == 0` | Identify TCP SYN packets |
+| `tcp.flags.syn == 1 && tcp.flags.ack == 1` | Identify TCP SYN-ACK packets |
+| `tcp.flags.fin == 1` | Identify TCP FIN packets |
+| `tcp.flags.reset == 1` | Identify TCP RST packets |
+| `tcp.flags.push == 1` | Identify TCP PSH packets |
+| `tcp.flags.urg == 1` | Identify TCP URG packets |
+| `tcp.analysis.retransmission` | Identify TCP retransmissions |
+| `tcp.analysis.duplicate_ack` | Identify duplicate TCP acknowledgments |
+| `tls.handshake.type == 1` | Identify TLS Client Hello messages |
+| `tls.handshake.type == 2` | Identify TLS Server Hello messages |
+| `tls.app_data` | Identify TLS application data |
+| `tcp.stream eq N` | Display packets belonging to a specific TCP stream |
 
-## Learning Outcomes
+## Key Findings and Learning Outcomes
 
-- Developed an understanding of network packet structure and communication.
-- Practised examining DNS and TCP traffic.
-- Learned how TCP connection establishment and termination work.
-- Explored TLS handshake information and encrypted application traffic.
-- Gained practical experience using Wireshark display and capture filters.
+- Identified DNS A and AAAA records and examined their returned IPv4 and IPv6 addresses.
+- Examined DNS response codes and TTL values.
+- Verified TCP connection establishment through SYN, SYN-ACK, and ACK packets.
+- Identified TCP control flags and examined connection behavior.
+- Captured HTTP requests and inspected readable HTTP response content.
+- Identified TLS Server Name Indication (SNI) in Client Hello messages.
+- Examined TLS 1.2 and TLS 1.3 support and verified TLS 1.3 negotiation.
+- Identified the negotiated cipher suite `TLS_AES_256_GCM_SHA384`.
+- Inspected encrypted TLS application data.
+- Examined TCP sequence numbers, acknowledgment numbers, and retransmission packets.
+- Investigated graceful TCP connection termination using FIN and ACK flags.
+- Used Wireshark filters to investigate DNS, TCP, TLS, and network traffic behavior.
+
+## Screenshots
+
+Practical analysis screenshots are available in the [`screenshots`](screenshots/) directory.
+
+The screenshots provide visual evidence of packet capture, DNS analysis, TCP handshakes, TCP flags, HTTP communication, TLS negotiation, encrypted data, and TCP connection analysis.
 
 ## Project Status
 
-**In Progress** – Additional practical exercises, screenshots, packet analysis, and a final report will be added as the project develops.
+**Completed** – Practical exercises covering network packet capture, protocol analysis, DNS, TCP, HTTP, HTTPS, and TLS have been completed and documented.
 
 ## Disclaimer
 
-This project is intended for educational purposes. Network traffic is captured and analyzed only on authorized systems and networks. Sensitive packet data and personal information are not included in the public repository.
+This project is intended for educational purposes. Network traffic was captured and analyzed only on authorized systems and networks. Sensitive packet captures, personal information, and private network data are not included in the public repository.
